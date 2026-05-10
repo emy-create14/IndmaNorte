@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDMA NORTE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== GENERALES ===== */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#f4f4f4;
+            color:#333;
+        }
+
+        /* ===== HEADER ===== */
+        .header-fondo{
+            background-color:#4d4d4d;
+            background-image:url('imagen1.png');
+            background-repeat:no-repeat;
+            background-position:center 20px;
+            background-size:180px;
+            height:210px;
+            display:flex;
+            flex-direction:column;
+            justify-content:flex-end;
+            align-items:center;
+            text-align:center;
+            padding-bottom:18px;
+        }
+
+        .header-fondo h1{
+            font-family:'Oswald', sans-serif;
+            color:white;
+            font-size:48px;
+            letter-spacing:5px;
+            margin-bottom:4px;
+            font-weight:600;
+            text-transform:uppercase;
+        }
+
+        .header-fondo p{
+            color:#dddddd;
+            font-size:15px;
+        }
+
+        /* ===== MENÚ ===== */
+        nav{
+            background:#7a3b4b;
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav button{
+            background:none;
+            border:none;
+            color:white;
+            padding:18px 28px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:500;
+            transition:0.3s;
+            font-family:'Poppins', sans-serif;
+        }
+
+        nav button:hover{
+            background:#915061;
+        }
+
+        /* ===== MARQUESINA ===== */
+        .marquesina{
+            background:#2b2b2b;
+            color:white;
+            overflow:hidden;
+            white-space:nowrap;
+            padding:12px;
+            font-size:15px;
+        }
+
+        .marquesina p{
+            display:inline-block;
+            padding-left:100%;
+            animation:mover 18s linear infinite;
+        }
+
+        @keyframes mover{
+            from{ transform:translateX(0); }
+            to{ transform:translateX(-100%); }
+        }
+
+        /* ===== HERO ===== */
+        .hero{
+            background-image:url('fondo.jpeg');
+            background-size:cover;
+            background-position:center;
+            color:white;
+            text-align:center;
+            padding:120px 20px;
+            position:relative;
+        }
+
+        .hero::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+        }
+
+        .hero-contenido{
+            position:relative;
+            z-index:2;
+        }
+
+        .hero h2{
+            font-size:48px;
+            margin-bottom:20px;
+            font-family:'Oswald', sans-serif;
+            letter-spacing:2px;
+        }
+
+        .hero p{
+            font-size:20px;
+            margin-bottom:30px;
+        }
+
+        /* ===== BOTONES ===== */
+        .boton{
+            background:#7a3b4b;
+            color:white;
+            padding:14px 30px;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-size:16px;
+            transition:0.3s;
+            display:inline-block;
+            font-weight:500;
+        }
+
+        .boton:hover{
+            background:#915061;
+            transform:scale(1.05);
+        }
+
+        /* ===== SECCIONES ===== */
+        .seccion{
+            display:none;
+            padding:70px 20px;
+            text-align:center;
+        }
+
+        .activa{
+            display:block;
+        }
+
+        h2{
+            color:#7a3b4b;
+            font-size:38px;
+            margin-bottom:25px;
+            font-family:'Oswald', sans-serif;
+            letter-spacing:2px;
+        }
+
+        p{
+            line-height:1.8;
+            max-width:1000px;
+            margin:auto;
+            margin-bottom:20px;
+        }
+
+        /* ===== ESTADÍSTICAS ===== */
+        .estadisticas{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:30px;
+            margin-top:40px;
+        }
+
+        .estadistica{
+            background:white;
+            padding:30px;
+            width:220px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .estadistica h3{
+            font-size:40px;
+            color:#7a3b4b;
+            font-family:'Oswald', sans-serif;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .contenedor-servicios{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:30px;
+            margin-top:40px;
+        }
+
+        .tarjeta{
+            background:white;
+            width:300px;
+            border-radius:12px;
+            padding:30px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+            transition:0.3s;
+        }
+
+        .tarjeta:hover{
+            transform:translateY(-8px);
+        }
+
+        .tarjeta h3{
+            color:#7a3b4b;
+            margin-bottom:15px;
+            font-family:'Oswald', sans-serif;
+            font-size:24px;
+        }
+
+        /* ===== GALERÍA ===== */
+        .galeria{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+            gap:25px;
+            margin-top:40px;
+        }
+
+        .galeria img, .galeria video{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+            border-radius:12px;
+            transition:0.4s;
+            cursor:pointer;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .galeria img:hover, .galeria video:hover{
+            transform:scale(1.08);
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto-info{
+            background:white;
+            max-width:600px;
+            margin:auto;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .contacto-info p{
+            font-size:18px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer{
+            background:#2b2b2b;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-fondo">
+        <h1>INDMA NORTE</h1>
+        <p>Innovación que transforma la industria</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button onclick="mostrarSeccion('nosotros')">¿Quiénes Somos?</button>
+        <button onclick="mostrarSeccion('servicios')">Servicios</button>
+        <button onclick="mostrarSeccion('galeria')">Galería</button>
+        <button onclick="mostrarSeccion('contacto')">Contacto</button>
+    </nav>
+
+    <div class="marquesina">
+        <p>Más de 25 años de experiencia | Ingeniería industrial | Automatización | Calidad y compromiso empresarial</p>
+    </div>
+
+    <section id="inicio" class="seccion activa">
+        <div class="hero">
+            <div class="hero-contenido">
+                <h2>Soluciones Industriales y Metal Mecánicas</h2>
+                <p>Experiencia, innovación y calidad en cada proyecto.</p>
+                <a href="https://wa.me/525530454264" target="_blank" class="boton">Contactar ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="seccion">
+        <h2>¿Quiénes Somos?</h2>
+        <p>Somos una empresa con más de 25 años de experiencia en el área metal mecánica, desarrollando productos y proyectos a la necesidad de nuestros clientes.</p>
+        <p>Hemos trabajado para la industria de telecomunicaciones, construcción y para la industria de elevadores y escaleras electromecánicas.</p>
+        <p>También hemos participado en proyectos de automatización en distintos proyectos industriales.</p>
+        <p>Contamos con un área de ingeniería capaz de desarrollar cualquier producto que necesite nuestro cliente.</p>
+
+        <div class="estadisticas">
+            <div class="estadistica">
+                <h3>25+</h3>
+                <p>Años de experiencia</p>
+            </div>
+            <div class="estadistica">
+                <h3>100+</h3>
+                <p>Proyectos realizados</p>
+            </div>
+            <div class="estadistica">
+                <h3>3</h3>
+                <p>Sectores industriales</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="seccion">
+        <h2>Nuestros Servicios</h2>
+        <div class="contenedor-servicios">
+            <div class="tarjeta">
+                <h3>⚙️ Ingeniería Industrial</h3>
+                <p>Desarrollo de proyectos industriales y soluciones metal mecánicas personalizadas.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>🏗️ Construcción Metálica</h3>
+                <p>Fabricación y diseño de estructuras metálicas para distintos sectores industriales.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>📡 Automatización</h3>
+                <p>Implementación de procesos automatizados y proyectos especializados.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>🛠️ Otros Servicios</h3>
+                <p>Corte láser, doblez, corte por cizalla, centros de maquinado, soldadura láser y varios procesos en lámina.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="seccion">
+        <h2>Galería de Proyectos</h2>
+        <div class="galeria">
+            <img src="imagen6.jpeg">
+            <img src="imagen2.jpeg">
+            <img src="imagen9.jpeg">
+            <img src="imagen3.jpeg">
+            <img src="imagen7.jpeg">
+            <img src="imagen5.jpeg">
+            <img src="imagen10.jpeg">
+            <img src="imagen4.jpeg">
+            <img src="imagen8.jpeg">
+
+            <video controls><source src="video1.mp4" type="video/mp4"></video>
+            <video controls><source src="video2.mp4" type="video/mp4"></video>
+            <video controls><source src="video3.mp4" type="video/mp4"></video>
+            <video controls><source src="video4.mp4" type="video/mp4"></video>
+        </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+        <h2>Contáctanos</h2>
+        <div class="contacto-info">
+            <p>📧 indmanorte@gmail.com</p>
+            <p>📞 5530454264</p>
+            <br>
+            <a href="https://wa.me/525530454264" target="_blank" class="boton">Enviar mensaje por WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 INDMA NORTE | Todos los derechos reservados
+    </footer>
+
+    <script>
+        function mostrarSeccion(id){
+            let secciones = document.querySelectorAll('.seccion');
+            secciones.forEach(function(seccion){
+                seccion.classList.remove('activa');
+            });
+            document.getElementById(id).classList.add('activa');
+        }
+    </script>
+
+</body>
+</html>
